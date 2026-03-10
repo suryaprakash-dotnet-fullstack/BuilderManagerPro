@@ -1,0 +1,45 @@
+<UserControl x:Class="BuilderManager.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes">
+    <ScrollViewer Background="#F5F5F5" VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="40,30" MaxWidth="600">
+            <TextBlock Text="⚙ Application Settings" FontSize="22" FontWeight="Bold" Foreground="#1A237E" Margin="0,0,0,24"/>
+
+            <!-- Company Info -->
+            <Border Style="{StaticResource CardStyle}" Margin="0,0,0,16">
+                <StackPanel>
+                    <TextBlock Text="Company Information" FontSize="16" FontWeight="SemiBold" Foreground="#1A237E" Margin="0,0,0,16"/>
+                    <TextBox materialDesign:HintAssist.Hint="Company Name" Text="{Binding CompanyName, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource MaterialDesignOutlinedTextBox}" Margin="0,6"/>
+                    <TextBox materialDesign:HintAssist.Hint="Email" Text="{Binding CompanyEmail, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource MaterialDesignOutlinedTextBox}" Margin="0,6"/>
+                    <TextBox materialDesign:HintAssist.Hint="Phone" Text="{Binding CompanyPhone, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource MaterialDesignOutlinedTextBox}" Margin="0,6"/>
+                    <TextBox materialDesign:HintAssist.Hint="Address" Text="{Binding CompanyAddress, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource MaterialDesignOutlinedTextBox}" Margin="0,6"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Preferences -->
+            <Border Style="{StaticResource CardStyle}" Margin="0,0,0,16">
+                <StackPanel>
+                    <TextBlock Text="Preferences" FontSize="16" FontWeight="SemiBold" Foreground="#1A237E" Margin="0,0,0,16"/>
+                    <ComboBox materialDesign:HintAssist.Hint="Currency" ItemsSource="{Binding Currencies}" SelectedItem="{Binding Currency}" Style="{StaticResource MaterialDesignOutlinedComboBox}" Margin="0,6"/>
+                    <ComboBox materialDesign:HintAssist.Hint="Theme" ItemsSource="{Binding Themes}" SelectedItem="{Binding Theme}" Style="{StaticResource MaterialDesignOutlinedComboBox}" Margin="0,6"/>
+                    <ToggleButton Content="Auto Backup" IsChecked="{Binding AutoBackup}" Margin="0,10,0,0"/>
+                </StackPanel>
+            </Border>
+
+            <!-- About -->
+            <Border Style="{StaticResource CardStyle}" Margin="0,0,0,20">
+                <StackPanel>
+                    <TextBlock Text="About" FontSize="16" FontWeight="SemiBold" Foreground="#1A237E" Margin="0,0,0,12"/>
+                    <StackPanel Orientation="Horizontal" Margin="0,4"><TextBlock Text="Application:" Width="140" Foreground="#757575"/><TextBlock Text="Builder Manager Pro" FontWeight="SemiBold"/></StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,4"><TextBlock Text="Version:" Width="140" Foreground="#757575"/><TextBlock Text="{Binding AppVersion}" FontWeight="SemiBold" Foreground="#1565C0"/></StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,4"><TextBlock Text="Database:" Width="140" Foreground="#757575"/><TextBlock Text="SQLite (BuilderManager.db)" FontWeight="SemiBold"/></StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,4"><TextBlock Text="Framework:" Width="140" Foreground="#757575"/><TextBlock Text=".NET 8 WPF + EF Core" FontWeight="SemiBold"/></StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,4"><TextBlock Text="UI:" Width="140" Foreground="#757575"/><TextBlock Text="Material Design in XAML + LiveCharts" FontWeight="SemiBold"/></StackPanel>
+                </StackPanel>
+            </Border>
+
+            <Button Style="{StaticResource ActionBtn}" Command="{Binding SaveSettingsCommand}" Background="#1565C0" Foreground="White" Width="200" HorizontalAlignment="Left" Height="40">💾 Save Settings</Button>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
